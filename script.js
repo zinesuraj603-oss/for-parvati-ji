@@ -44,6 +44,7 @@ const el = {
   toast: document.getElementById("cinema-toast"),
 
   screens: {
+    lock: document.getElementById("screen-lock"),
     intro: document.getElementById("screen-intro"),
     welcome: document.getElementById("screen-welcome"),
     note: document.getElementById("screen-note"),
@@ -53,6 +54,11 @@ const el = {
     portrait: document.getElementById("screen-portrait"),
   },
 
+  cdHours: document.getElementById("cd-hours"),
+  cdMinutes: document.getElementById("cd-minutes"),
+  cdSeconds: document.getElementById("cd-seconds"),
+  btnOpenEarly: document.getElementById("btn-open-early"),
+  lockTeaseReply: document.getElementById("lock-tease-reply"),
   btnIntroOpen: document.getElementById("btn-intro-open"),
   btnBackIntro: document.getElementById("btn-back-intro"),
   herNameWelcome: document.getElementById("her-name-welcome"),
@@ -1426,7 +1432,7 @@ const GalleryStage = (() => {
    Navigation & Chapter Dots
    ========================================================================== */
 const CHAPTER_ORDER = ["intro", "welcome", "note", "gallery", "surprise", "portrait", "vn"];
-let currentScreenKey = "intro";
+let currentScreenKey = "lock";
 
 function updateChapterDots(key) {
   const idx = CHAPTER_ORDER.indexOf(key);
@@ -1490,7 +1496,9 @@ function showScreen(targetKey) {
 
 function onScreenEnter(key) {
   AudioEngine.setScreenTrack(key);
-  if (key === "intro") {
+  if (key === "lock") {
+    el.topBadgeText.textContent = "31 DEC 2026 · IST";
+  } else if (key === "intro") {
     el.topBadgeText.textContent = "WELCOME · 2027";
   } else if (key === "welcome") {
     el.topBadgeText.textContent = "1 JAN 2027 · 00:00";
@@ -1631,6 +1639,77 @@ el.btnPortraitReplay.addEventListener("click", () => {
 });
 
 /* ==========================================================================
-   Boot — Opens directly on Welcome Doorway (Hi)
+   Strict Midnight Countdown Lock (Auto-unlocks at 1 Jan 2027, 12:00 AM IST)
    ========================================================================== */
-showScreen("intro");
+let countdownInterval = null;
+let hasUnlocked = false;
+
+function pad2(n) {
+  return String(Math.max(0, n)).padStart(2, "0");
+}
+
+function updateCountdown() {
+  const diff = TARGET_MS - Date.now();
+  if (diff <= 0) {
+    if (el.cdHours) el.cdHours.textContent = "00";
+    if (el.cdMinutes) el.cdMinutes.textContent = "00";
+    if (el.cdSeconds) el.cdSeconds.textContent = "00";
+    if (!hasUnlocked) {
+      hasUnlocked = true;
+      clearInterval(countdownInterval);
+      FX.celebrateMidnight();
+      showScreen("intro");
+    }
+    return;
+  }
+
+  const totalSec = Math.floor(diff / 1000);
+  const hours = Math.floor(totalSec / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
+  const seconds = totalSec % 60;
+
+  if (el.cdHours) el.cdHours.textContent = pad2(hours);
+  if (el.cdMinutes) el.cdMinutes.textContent = pad2(minutes);
+  const nextSec = pad2(seconds);
+  if (el.cdSeconds && el.cdSeconds.textContent !== nextSec) {
+    el.cdSeconds.textContent = nextSec;
+    el.cdSeconds.classList.remove("cd-tick");
+    void el.cdSeconds.offsetWidth;
+    el.cdSeconds.classList.add("cd-tick");
+  }
+}
+
+const TEASE_REPLIES = [
+  "nice try cutie! abhi nahi 🐾",
+  "timer toh dekh lo pehle! 😼",
+  "vip ticket 12:00 AM pe unlock hoga ♡",
+  "bas kuch hi minutes aur! ✨",
+  "12 baje milte hain, pakka! 🎀",
+];
+let teaseIdx = 0;
+if (el.btnOpenEarly) {
+  el.btnOpenEarly.addEventListener("click", (e) => {
+    AudioEngine.playTick();
+    el.btnOpenEarly.classList.remove("wiggle");
+    void el.btnOpenEarly.offsetWidth;
+    el.btnOpenEarly.classList.add("wiggle");
+    el.lockTeaseReply.textContent = TEASE_REPLIES[teaseIdx % TEASE_REPLIES.length];
+    el.lockTeaseReply.classList.add("show");
+    teaseIdx += 1;
+    const r = e.currentTarget.getBoundingClientRect();
+    FX.burst(r.left + r.width / 2, r.top + r.height / 2, 12, 0.72);
+  });
+}
+
+/* ==========================================================================
+   Boot — Strictly locked until 1 Jan 2027, 12:00 AM IST
+   ========================================================================== */
+updateCountdown();
+countdownInterval = setInterval(updateCountdown, 1000);
+
+if (Date.now() >= TARGET_MS) {
+  hasUnlocked = true;
+  showScreen("intro");
+} else {
+  showScreen("lock");
+}

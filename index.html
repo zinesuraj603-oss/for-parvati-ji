@@ -37,7 +37,7 @@
   <header class="top-bar">
     <div class="top-badge" id="top-badge">
       <span class="dot-live" aria-hidden="true"></span>
-      <span id="top-badge-text">WELCOME · 2027</span>
+      <span id="top-badge-text">31 DEC 2026 · IST</span>
     </div>
 
     <div class="top-right">
@@ -81,8 +81,66 @@
 
   <!-- Main Stage Container -->
   <main class="stage-root" id="stage-root">
+    <!-- 0. CUTE SCRAPBOOK COUNTDOWN LOCK (Auto-unlocks at 1 Jan 2027, 12:00 AM IST) -->
+    <section id="screen-lock" class="screen active" aria-labelledby="lock-heading">
+      <div class="scrap-stage lock-scrap">
+        <div class="sticker-speech lock-seq lock-s2" aria-hidden="true">
+          shhh… bas thoda sa aur! ♡
+        </div>
+
+        <div class="sticker-hero lock-sticker-wrap lock-seq lock-s1">
+          <img
+            src="./assets/lock-cats.png"
+            alt="Cute hand-drawn white kitten holding a pink heart pocket watch"
+            class="doodle-sticker"
+          />
+        </div>
+
+        <div class="coupon-ticket lock-ticket lock-seq lock-s3" role="region" aria-labelledby="lock-heading">
+          <div class="ticket-main">
+            <span class="tape-strip tape-top" aria-hidden="true"></span>
+            <p class="ticket-eyebrow" id="lock-heading">♡ locked until midnight · 2027 ♡</p>
+
+            <div class="countdown-row" role="timer" aria-live="polite" aria-atomic="true">
+              <div class="cd-block" id="cd-hours-block">
+                <span class="cd-num" id="cd-hours">00</span>
+                <span class="cd-lbl">hrs</span>
+              </div>
+              <span class="cd-colon" id="cd-hours-sep" aria-hidden="true">:</span>
+              <div class="cd-block">
+                <span class="cd-num" id="cd-minutes">00</span>
+                <span class="cd-lbl">min</span>
+              </div>
+              <span class="cd-colon" aria-hidden="true">:</span>
+              <div class="cd-block">
+                <span class="cd-num" id="cd-seconds">00</span>
+                <span class="cd-lbl">sec</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-stub" aria-hidden="true">
+            <span>2027 VIP</span>
+          </div>
+        </div>
+
+        <p class="cute-copy lock-copy lock-seq lock-s4">
+          Parvati ji, thoda sabar — <span class="hl-pink">2027 se pehle</span> yeh open nahi hoga!
+        </p>
+
+        <div class="lock-tease-wrap lock-seq lock-s5">
+          <button id="btn-open-early" class="btn-cute-ghost" type="button">
+            Open early? 🐾
+          </button>
+          <p id="lock-tease-reply" class="lock-tease-reply" aria-live="polite"></p>
+        </div>
+
+        <p class="cute-meta lock-seq lock-s5">Unlocks automatically · 1 Jan 2027, 12:00 AM IST</p>
+      </div>
+    </section>
+
     <!-- 1. WELCOME DOORWAY (Unlocks surili.mp3 cleanly before Happy New Year!) -->
-    <section id="screen-intro" class="screen active" aria-labelledby="intro-heading">
+    <section id="screen-intro" class="screen" aria-labelledby="intro-heading" hidden>
       <div class="scrap-stage intro-scrap">
         <div class="intro-envelope intro-seq intro-s1" aria-hidden="true">
           <span class="intro-heart-seal">♡</span>
