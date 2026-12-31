@@ -1109,12 +1109,12 @@ const NoteStage = (() => {
       return;
     }
 
-    timers.push(setTimeout(() => revealUpTo(0), 220));
-    timers.push(setTimeout(() => revealUpTo(1), 850));
-    timers.push(setTimeout(() => revealUpTo(2), 1950));
-    timers.push(setTimeout(() => revealUpTo(3), 3050));
-    timers.push(setTimeout(() => revealUpTo(4), 3850));
-    timers.push(setTimeout(() => revealUpTo(5), 4450));
+    timers.push(setTimeout(() => revealUpTo(0), 750));   // Salute after paper unfolds
+    timers.push(setTimeout(() => revealUpTo(1), 1650));  // Para 1 ink wipe
+    timers.push(setTimeout(() => revealUpTo(2), 2900));  // Para 2 ink wipe
+    timers.push(setTimeout(() => revealUpTo(3), 4150));  // Closing line
+    timers.push(setTimeout(() => revealUpTo(4), 5050));  // Handwritten — Suraj sweep
+    timers.push(setTimeout(() => revealUpTo(5), 6100));  // Tiny question floats in
   }
 
   function stop() {

@@ -1052,10 +1052,47 @@ body.is-preview .screen:not(.screen-full) {
   transform: translateY(14px);
 }
 #screen-note.active .note-s1 {
-  animation: stickerSettle 0.68s var(--ease-sticker) 0.04s forwards;
+  transform-origin: bottom center;
+  animation: catPeekIn 0.85s var(--ease-sticker) 0.14s forwards;
 }
 #screen-note.active .note-s2 {
-  animation: noteLand 0.64s var(--ease-silk) 0.18s forwards;
+  transform-origin: top center;
+  animation: paperUnfold 0.92s var(--ease-silk) 0.04s forwards;
+}
+#screen-note .tape-journal {
+  opacity: 0;
+  transform: translateX(-50%) rotate(1.5deg) scale(1.22);
+}
+#screen-note.active .tape-journal {
+  animation: tapePress 0.5s var(--ease-sticker) 0.72s forwards;
+}
+
+@keyframes paperUnfold {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateY(22px) rotateX(-18deg) rotate(-2.8deg) scale(0.94);
+    box-shadow: 0 2px 6px rgba(201, 64, 104, 0.08);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(900px) translateY(-2px) rotateX(2deg) rotate(-0.4deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) rotate(-0.8deg) scale(1);
+    box-shadow: 4px 5px 0px rgba(201, 64, 104, 0.18);
+  }
+}
+
+@keyframes catPeekIn {
+  0% { opacity: 0; transform: translateY(24px) rotate(-8deg) scale(0.82); }
+  60% { opacity: 1; transform: translateY(-4px) rotate(3deg) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes tapePress {
+  0% { opacity: 0; transform: translateX(-50%) rotate(5deg) scale(1.24); }
+  100% { opacity: 1; transform: translateX(-50%) rotate(1.5deg) scale(1); }
 }
 
 .journal-card {
@@ -1148,20 +1185,46 @@ body.is-preview .screen:not(.screen-full) {
   }
 }
 
+/* Ink-flow wipe reveal — feels like the letter is being written live! */
 .note-line {
   opacity: 0;
-  transform: translateY(10px);
-  filter: blur(2.5px);
+  transform: translateY(8px);
+  clip-path: inset(0 100% -18% 0);
   transition:
-    opacity 0.65s var(--ease-silk),
-    transform 0.65s var(--ease-silk),
-    filter 0.65s var(--ease-silk);
+    opacity 0.55s var(--ease-silk),
+    transform 0.72s var(--ease-silk),
+    clip-path 0.95s var(--ease-silk);
 }
 
 .note-line.visible {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
+  clip-path: inset(0 -2% -18% 0);
+}
+
+/* Signature sweeps in slower with a warm handwritten flourish */
+.letter-sign.note-line {
+  transform: translateY(6px) rotate(-3deg);
+  transition:
+    opacity 0.45s ease,
+    transform 0.95s var(--ease-sticker),
+    clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.8s ease 0.4s;
+}
+
+.letter-sign.note-line.visible {
+  transform: translateY(0) rotate(-2deg);
+  text-shadow: 0 2px 14px rgba(244, 143, 177, 0.42);
+}
+
+/* Subtle sparkle pulse on the tiny question when it arrives */
+.note-question.visible .note-q-text {
+  animation: qWarmLift 0.72s var(--ease-sticker) both;
+}
+
+@keyframes qWarmLift {
+  0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .note-hand-sm {
@@ -2157,6 +2220,14 @@ body.is-portrait-mode .preview-bar button.current {
     animation: none;
   }
 
+  #screen-note .tape-journal {
+    opacity: 1 !important;
+    transform: translateX(-50%) rotate(1.5deg) !important;
+    animation: none !important;
+  }
+  .note-line {
+    clip-path: none !important;
+  }
   .screen,
   .note-line,
   .mini-coupon,
