@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffeef4" />
+  <meta name="description" content="A cute little 2027 New Year wish for Khushi (Parvati ji)." />
+  <title>2026 → 2027 · For Khushi ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Global Ambient Starfield / FX Canvases (FX used for celebration bursts) -->
+  <canvas id="starfield-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating cute pastel doodle background layer -->
+  <div class="cute-bg-layer" aria-hidden="true">
+    <span class="float-doodle d1">♡</span>
+    <span class="float-doodle d2">✿</span>
+    <span class="float-doodle d3">✧</span>
+    <span class="float-doodle d4">♡</span>
+    <span class="float-doodle d5">⋆</span>
+    <span class="float-doodle d6">❀</span>
+    <span class="float-doodle d7">♡</span>
+    <span class="float-doodle d8">✧</span>
+  </div>
+
+  <!-- Minimal Cute Floating Top Bar -->
+  <header class="top-bar">
+    <div class="top-badge" id="top-badge">
+      <span class="dot-live" aria-hidden="true"></span>
+      <span id="top-badge-text">WELCOME · 2027</span>
+    </div>
+
+    <div class="top-right">
+      <div class="chapter-dots" id="chapter-dots" aria-hidden="true" hidden>
+        <span data-ch="intro"></span>
+        <span data-ch="welcome"></span>
+        <span data-ch="note"></span>
+        <span data-ch="gallery"></span>
+        <span data-ch="surprise"></span>
+        <span data-ch="portrait"></span>
+        <span data-ch="vn"></span>
+      </div>
+
+      <button
+        id="audio-toggle"
+        class="icon-pill"
+        type="button"
+        aria-label="Toggle ambient sound"
+        aria-pressed="false"
+        title="Sound off"
+      >
+        <span class="audio-icon" aria-hidden="true">
+          <svg id="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </span>
+        <span class="audio-label" id="audio-label">Sound</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cute Floating Toast -->
+  <div id="cinema-toast" class="cute-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Main Stage Container -->
+  <main class="stage-root" id="stage-root">
+    <!-- 1. WELCOME DOORWAY (Unlocks surili.mp3 cleanly before Happy New Year!) -->
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-heading">
+      <div class="scrap-stage intro-scrap">
+        <div class="intro-envelope intro-seq intro-s1" aria-hidden="true">
+          <span class="intro-heart-seal">♡</span>
+        </div>
+
+        <p class="stamp-pill intro-seq intro-s2">✦ 2027 IS OFFICIALLY HERE ✦</p>
+
+        <h1 id="intro-heading" class="intro-title intro-seq intro-s3">
+          Hey there,<br />
+          <span class="title-accent">Parvati ji ♡</span>
+        </h1>
+
+        <p class="intro-copy intro-seq intro-s4">
+          12 baj gaye! Ek chhota sa <span class="hl-pink">New Year gift</span> wait kar raha hai tumhara…
+          ready ho open karne ke liye?
+        </p>
+
+        <button id="btn-intro-open" class="btn-candy btn-surprise-glow intro-seq intro-s5" type="button">
+          <span aria-hidden="true">♫</span>
+          <span>Welcome, Enter 2027</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <p class="cute-meta intro-seq intro-s6">tap to start the song &amp; open your wish ✨</p>
+      </div>
+    </section>
+
+    <!-- 3. CUTE CATS HAPPY NEW YEAR SCREEN -->
+    <section id="screen-welcome" class="screen" aria-labelledby="welcome-heading" hidden>
+      <div class="scrap-stage welcome-scrap">
+        <div class="lace-heart-ring anim-seq anim-s1" aria-hidden="true">
+          <div class="sticker-hero welcome-sticker-wrap">
+            <img
+              src="./assets/welcome-cats.png"
+              alt="Two cute doodle cats hugging each other with tiny floating hearts"
+              class="doodle-sticker"
+            />
+          </div>
+        </div>
+
+        <p class="stamp-pill anim-seq anim-s2">00:00 · 1 JAN 2027</p>
+
+        <h1 id="welcome-heading" class="cute-title anim-seq anim-s3">
+          Happy New Year,<br />
+          <span class="title-accent"><span id="her-name-welcome">Khushi</span><span class="title-heart">!</span></span>
+        </h1>
+
+        <button
+          id="her-nickname-btn"
+          class="nick-sticker anim-seq anim-s4"
+          type="button"
+          title="Tap 3 times for a cute secret"
+        >
+          <span id="her-nickname-welcome">aka Parvati ji ♡</span>
+        </button>
+
+        <div class="taped-note anim-seq anim-s5">
+          <span class="tape-strip tape-note-l" aria-hidden="true"></span>
+          <span class="tape-strip tape-note-r" aria-hidden="true"></span>
+          <p>
+            yayyy 2027 aa gaya!! aur tension mat lo — is baar koi property nahi maangne wala…
+            <span class="hl-pink">pakka promise!</span> 😌✨
+          </p>
+        </div>
+
+        <div class="vn-actions anim-seq anim-s6">
+          <button id="btn-back-intro" class="btn-cute-ghost" type="button">← Back</button>
+          <button id="btn-welcome-next" class="btn-candy" type="button">
+            <span>Open my wish</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CUTE NOTE + BESTIE COUPON + TINY PLAYFUL QUESTION -->
+    <section id="screen-note" class="screen" aria-labelledby="note-heading" hidden>
+      <div class="scrap-stage note-scrap" id="note-tap-area">
+        <h2 id="note-heading" class="sr-only">A cute note for 2027</h2>
+
+        <div class="sticker-hero note-sticker-wrap note-seq note-s1">
+          <img
+            src="./assets/note-cat.png"
+            alt="Cute white doodle kitten holding a tiny bouquet of pink and red flowers"
+            class="doodle-sticker"
+          />
+        </div>
+
+        <div class="journal-card letter-card note-seq note-s2">
+          <span class="tape-strip tape-journal" aria-hidden="true"></span>
+          <p class="note-line letter-salute" data-note-step="0">Hey Khushi, <span class="hl-pink">Happy New Year! ♡</span></p>
+          <p class="note-line letter-body" data-note-step="1">
+            Bas ek chhota sa letter likhna tha jaise hi 2027 start ho. Honestly bolu toh, 2026 ke end mein tumse baat karna <span class="hl-pink">genuinely</span> sabse best parts mein se ek raha hai.
+          </p>
+          <p class="note-line letter-body" data-note-step="2">
+            Koi badi speech nahi de raha — bas itna kehna tha ki is saal ka <em>“first moment”</em> main tumhare saath start karna chahta hoon.
+          </p>
+          <p class="note-line letter-close" data-note-step="3">
+            Hope 2027 tumhare liye bahut achha rahe, <span class="hl-pink">Parvati ji.</span>
+          </p>
+          <p class="note-line letter-sign" data-note-step="4">— Suraj</p>
+        </div>
+
+        <!-- Tiny Cute Question -->
+        <div class="note-question" id="note-question" aria-hidden="true">
+          <p class="note-q-text">2027 mein jhel logi mujhe? ✿</p>
+
+          <div class="note-q-actions" id="note-q-actions">
+            <button id="btn-note-yes" class="btn-candy" type="button">
+              <span>Haan, obviously!</span>
+              <span aria-hidden="true">♡</span>
+            </button>
+            <button id="btn-note-no" class="btn-cute-ghost btn-no-dodge" type="button">
+              No
+            </button>
+          </div>
+        </div>
+
+        <div class="note-footer-row">
+          <button id="btn-back-welcome-note" class="note-skip-link" type="button">← back</button>
+          <span class="note-sep-dot" aria-hidden="true">·</span>
+          <button id="btn-note-skip" class="note-skip-link" type="button">
+            skip to photos →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VOICE NOTE PAGE (Your own personal New Year wish!) -->
+    <section id="screen-vn" class="screen" aria-labelledby="vn-heading" hidden>
+      <div class="scrap-stage vn-scrap">
+        <div class="sticker-hero vn-sticker-wrap vn-seq vn-s1">
+          <img
+            src="./assets/vn-cat.png"
+            alt="Cute white doodle kitten wearing pastel pink headphones"
+            class="doodle-sticker"
+          />
+        </div>
+
+        <p class="stamp-pill vn-seq vn-s2">♡ voice note · from me</p>
+
+        <h2 id="vn-heading" class="vn-title vn-seq vn-s3">
+          Ek chhota sa wish,<br />
+          <span class="title-accent">apni aawaaz mein</span>
+        </h2>
+
+        <!-- Adorable Scrapbook Voice Note Player Card -->
+        <div class="vn-card vn-seq vn-s4">
+          <span class="tape-strip tape-top" aria-hidden="true"></span>
+
+          <div class="vn-player">
+            <button
+              id="btn-vn-play"
+              class="vn-play-btn"
+              type="button"
+              aria-label="Play voice note"
+              aria-pressed="false"
+            >
+              <svg id="vn-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.5v15l12.5-7.5L7 4.5z"></path>
+              </svg>
+              <svg id="vn-icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <rect x="6" y="4.5" width="4.5" height="15" rx="1.4"></rect>
+                <rect x="13.5" y="4.5" width="4.5" height="15" rx="1.4"></rect>
+              </svg>
+            </button>
+
+            <div class="vn-track-col">
+              <div
+                id="vn-waveform"
+                class="vn-waveform"
+                role="slider"
+                tabindex="0"
+                aria-label="Voice note progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              ></div>
+
+              <div class="vn-meta-row">
+                <span id="vn-time" class="vn-time">0:00 / 0:00</span>
+                <button id="btn-vn-speed" class="vn-speed-btn" type="button" title="Playback speed">
+                  1×
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p id="vn-status-note" class="vn-status-note" hidden>
+            Add your recording as <code>./assets/vn.mp3</code> to play it here.
+          </p>
+
+          <audio id="vn-audio" preload="metadata"></audio>
+        </div>
+
+        <p class="vn-caption vn-seq vn-s5">
+          headphones lagao toh aur badhiya lagega…<br class="br-sm-hide" />
+          warna volume full kar lo! 🎧
+        </p>
+
+        <p class="vn-ps-note vn-seq vn-s5b">
+          P.S. background mein dogs bhi apni language mein Happy New Year bol rahe hain! 🐶✨
+        </p>
+
+        <div class="vn-actions vn-seq vn-s6">
+          <button id="btn-back-note-vn" class="btn-cute-ghost" type="button">← Portrait</button>
+          <button id="btn-vn-continue" class="btn-candy" type="button">
+            <span>↺ Watch again</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CUTE POLAROID PHOTO GALLERY -->
+    <section id="screen-gallery" class="screen" aria-labelledby="gallery-heading" hidden>
+      <div class="scrap-stage gallery-scrap">
+        <p class="stamp-pill gal-seq gal-s1">♡ little moments · 2026</p>
+
+        <h2 id="gallery-heading" class="vn-title gal-seq gal-s2">
+          Favourite clicks of<br />
+          <span class="title-accent">Parvati ji ♡</span>
+        </h2>
+
+        <div id="polaroid-grid" class="polaroid-grid gal-seq gal-s3" role="list" aria-label="Photo gallery"></div>
+
+        <p id="gallery-helper-note" class="gallery-helper-note gal-seq gal-s4" hidden>
+          Add photos in <code>assets/</code> as <code>pic1.jpg</code>, <code>pic2.jpg</code>, <code>pic3.jpg</code> (or edit <code>CONFIG.galleryPhotos</code> in <code>script.js</code>).
+        </p>
+
+        <p class="gallery-hint gal-seq gal-s4">tap any polaroid to zoom in ♡</p>
+
+        <div class="vn-actions gal-seq gal-s5">
+          <button id="btn-back-vn-gal" class="btn-cute-ghost" type="button">← Letter</button>
+          <button id="btn-gallery-continue" class="btn-candy" type="button">
+            <span>One last surprise</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SURPRISE GATE (Play jhoom.mp3 + Launch Dramatic Portrait Reveal) -->
+    <section id="screen-surprise" class="screen" aria-labelledby="surprise-heading" hidden>
+      <div class="scrap-stage surprise-scrap">
+        <div class="surprise-disc surp-seq surp-s1" aria-hidden="true">
+          <span class="surprise-disc-ring"></span>
+          <span class="surprise-note-icon">♫</span>
+        </div>
+
+        <p class="stamp-pill surp-seq surp-s2">♡ one last thing</p>
+
+        <h2 id="surprise-heading" class="vn-title surp-seq surp-s3">
+          Mene tumhare liye<br />
+          <span class="title-accent">ek surprise banaya hai!</span>
+        </h2>
+
+        <div class="taped-note surprise-note surp-seq surp-s4">
+          <span class="tape-strip tape-note-l" aria-hidden="true"></span>
+          <span class="tape-strip tape-note-r" aria-hidden="true"></span>
+          <p>
+            Ready ho? Bas neeche song play dabao —<br class="br-sm-hide" />
+            <span class="hl-pink">gaane ke saath</span> dekhna, alag hi feel aayegi! ✨
+          </p>
+        </div>
+
+        <div class="vn-actions surp-seq surp-s5">
+          <button id="btn-back-vn-surp" class="btn-cute-ghost" type="button">← Photos</button>
+          <button id="btn-surprise-play" class="btn-candy btn-surprise-glow" type="button">
+            <span aria-hidden="true">🎵</span>
+            <span>Play Song &amp; Open</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GRAND FINALE — DRAMATIC DARK STIPPLE PARTICLE PORTRAIT (100% UNTOUCHED) -->
+    <section id="screen-portrait" class="screen screen-full" aria-label="Animated portrait of Khushi" hidden>
+      <div class="portrait-fullscreen" id="portrait-stage">
+        <canvas id="portrait-canvas" aria-label="Full animated particle portrait of Khushi"></canvas>
+
+        <div class="portrait-overlay-controls">
+          <p id="portrait-fallback-note" class="preview-only-note" hidden>
+            Preview note: showing fallback art. Add <code>./assets/photo.jpg</code> for her portrait.
+          </p>
+
+          <div class="portrait-controls">
+            <button id="btn-back-gallery" class="chip-btn" type="button">← Surprise</button>
+            <button id="btn-portrait-palette" class="chip-btn" type="button">
+              Tone: <span id="portrait-palette-label">Warm Silver</span>
+            </button>
+            <button id="btn-portrait-replay" class="chip-btn" type="button">↻ Replay</button>
+            <button id="btn-portrait-vn" class="chip-btn chip-btn-accent" type="button">Voice Note →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cute Polaroid Lightbox Modal -->
+  <div id="photo-lightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+    <button id="lb-close" class="lb-close" type="button" aria-label="Close photo">✕</button>
+    <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure class="lb-card">
+      <span class="tape-strip tape-top" aria-hidden="true"></span>
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <!-- Subtle Footer -->
+  <footer class="site-footer" id="site-footer">
+    <span>2026 → 2027 · made with ♡ for Khushi (Parvati ji)</span>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
